@@ -3,12 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isaac Monny | Personal Website</title>
-  <meta name="description" content="Personal website for Isaac Monny." />
+  <title>Isaac Monny | Computational Seismology and Seismic Oceanography</title>
+  <meta name="description" content="Isaac Monny's personal website featuring research interests, publications, software, teaching, and contact information." />
+  <meta name="author" content="Isaac Monny" />
+  <meta name="keywords" content="Isaac Monny, Computational Seismology, Signal Processing, Seismic Oceanography, Applied Mathematics, Research" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href="https://monny-isaac.github.io/My-Website/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Isaac Monny | Computational Seismology and Seismic Oceanography" />
+  <meta property="og:description" content="Research interests, publications, software, teaching, and contact information for Isaac Monny." />
+  <meta property="og:url" content="https://monny-isaac.github.io/My-Website/" />
+  <meta property="og:site_name" content="Isaac Monny" />
+  <meta property="og:image" content="https://monny-isaac.github.io/My-Website/social-preview.svg" />
+  <meta property="og:image:alt" content="Isaac Monny personal website preview" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Isaac Monny | Computational Seismology and Seismic Oceanography" />
+  <meta name="twitter:description" content="Research interests, publications, software, teaching, and contact information for Isaac Monny." />
+  <meta name="twitter:image" content="https://monny-isaac.github.io/My-Website/social-preview.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-XXXXXXXXXX");
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Isaac Monny",
+      "url": "https://monny-isaac.github.io/My-Website/",
+      "sameAs": [
+        "https://github.com/monny-isaac",
+        "https://www.linkedin.com/in/isaac-monny-863616218/",
+        "https://x.com/Ike15633599"
+      ],
+      "knowsAbout": [
+        "Computational Seismology",
+        "Signal Processing",
+        "Seismic Oceanography",
+        "Applied Mathematics"
+      ]
+    }
+  </script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     :root {
       --bg-1: #fff9f3;
       --bg-2: #ffe9d4;
@@ -19,6 +68,29 @@
       --accent-2: #0f6d63;
       --border: rgba(20, 20, 20, 0.15);
       --shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.66);
+      --chip-bg: rgba(255, 255, 255, 0.75);
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --nav-hover: rgba(15, 109, 99, 0.12);
+      --button-text: #212121;
+      --container: 1080px;
+    }
+
+    [data-theme="dark"] {
+      --bg-1: #0f1417;
+      --bg-2: #0a0d10;
+      --surface: rgba(17, 24, 29, 0.78);
+      --text: #edf2f7;
+      --muted: #b7c4cf;
+      --accent: #ff8a5b;
+      --accent-2: #5ad3c0;
+      --border: rgba(170, 190, 210, 0.22);
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      --card-bg: rgba(20, 28, 34, 0.7);
+      --chip-bg: rgba(21, 31, 37, 0.9);
+      --nav-bg: rgba(14, 21, 26, 0.92);
+      --nav-hover: rgba(90, 211, 192, 0.16);
+      --button-text: #edf2f7;
     }
 
     * {
@@ -31,7 +103,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 2rem 1rem;
+      padding: clamp(1rem, 3vw, 2.5rem);
       font-family: "Space Grotesk", sans-serif;
       color: var(--text);
       background:
@@ -42,14 +114,76 @@
     }
 
     .card {
-      width: min(760px, 100%);
+      width: min(var(--container), 100%);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 2.25rem;
+      padding: clamp(1.1rem, 3.4vw, 2.6rem);
       background: var(--surface);
       backdrop-filter: blur(8px);
       box-shadow: var(--shadow);
       animation: rise 700ms ease-out both;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 20;
+      margin: -0.2rem 0 1rem;
+      padding: 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      overflow-x: auto;
+    }
+
+    .top-nav ul {
+      display: flex;
+      gap: 0.45rem;
+      list-style: none;
+      min-width: max-content;
+    }
+
+    .top-nav a {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      background: var(--nav-hover);
+      color: var(--accent-2);
+      outline: none;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.72rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--button-text);
+      background: var(--chip-bg);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
     }
 
     .eyebrow {
@@ -64,26 +198,26 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 7vw, 4.2rem);
-      line-height: 0.95;
-      margin-bottom: 1.1rem;
+      font-size: clamp(2rem, 6.2vw, 4.2rem);
+      line-height: 0.98;
+      margin-bottom: 0.85rem;
       opacity: 0;
       animation: reveal 550ms ease-out 240ms forwards;
     }
 
     .bio {
-      font-size: 1.04rem;
+      font-size: clamp(1rem, 2.1vw, 1.2rem);
       line-height: 1.7;
       max-width: 62ch;
       color: var(--muted);
-      margin-bottom: 2rem;
+      margin-bottom: clamp(1.25rem, 3vw, 2rem);
       opacity: 0;
       animation: reveal 550ms ease-out 330ms forwards;
     }
 
     .sections {
       display: grid;
-      gap: 1rem;
+      gap: clamp(0.8rem, 2vw, 1.2rem);
       opacity: 0;
       animation: reveal 550ms ease-out 420ms forwards;
     }
@@ -91,12 +225,13 @@
     .section {
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.66);
+      padding: clamp(0.85rem, 2vw, 1.2rem);
+      background: var(--card-bg);
+      scroll-margin-top: 5.8rem;
     }
 
     .section h2 {
-      font-size: 1rem;
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
       letter-spacing: 0.01em;
       margin-bottom: 0.55rem;
       color: var(--accent-2);
@@ -131,7 +266,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.62rem 0.92rem;
-      background: rgba(255, 255, 255, 0.75);
+      background: var(--chip-bg);
       font-weight: 500;
       transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
     }
@@ -151,14 +286,65 @@
       background: currentColor;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 639px) {
       .card {
-        padding: 1.45rem;
         border-radius: 20px;
       }
 
-      .section {
-        padding: 0.85rem;
+      .links li,
+      .links a {
+        width: 100%;
+      }
+
+      .links a {
+        justify-content: center;
+      }
+
+      .top-nav ul {
+        gap: 0.3rem;
+      }
+
+      .theme-toggle {
+        padding: 0.38rem 0.62rem;
+      }
+
+      .top-nav {
+        top: 0.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section.contact,
+      .section.research {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section.research {
+        grid-column: 1 / -1;
+      }
+
+      .section.contact {
+        grid-column: 1 / -1;
+      }
+
+      .links a {
+        padding: 0.7rem 1rem;
       }
     }
 
@@ -187,39 +373,49 @@
 </head>
 <body>
   <main class="card">
+    <nav class="top-nav" aria-label="Section navigation">
+      <ul>
+        <li><a href="#research-interest">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact-information">Contact</a></li>
+        <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button></li>
+      </ul>
+    </nav>
     <p class="eyebrow">Personal Website</p>
     <h1>Isaac Monny</h1>
     <p class="bio">
       I am interested in interdisciplinary scientific research and computation.
     </p>
     <div class="sections">
-      <section class="section">
+      <section class="section research" id="research-interest">
         <h2>Research Interest</h2>
         <p>Computational Seismology, Signal Processing, Seismic Oceanography.</p>
       </section>
 
-      <section class="section">
+      <section class="section" id="publications">
         <h2>Publications</h2>
         <ul class="plain-list">
           <li>Publication list coming soon.</li>
         </ul>
       </section>
 
-      <section class="section">
+      <section class="section" id="software">
         <h2>Software</h2>
         <ul class="plain-list">
           <li>Software projects coming soon.</li>
         </ul>
       </section>
 
-      <section class="section">
+      <section class="section" id="teaching">
         <h2>Teaching</h2>
         <ul class="plain-list">
           <li>Teaching experience coming soon.</li>
         </ul>
       </section>
 
-      <section class="section">
+      <section class="section contact" id="contact-information">
         <h2>Contact Information</h2>
         <ul class="links">
           <li><a href="https://github.com/monny-isaac" target="_blank" rel="noreferrer"><span class="dot"></span>GitHub</a></li>
@@ -229,5 +425,35 @@
       </section>
     </div>
   </main>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var media = window.matchMedia("(prefers-color-scheme: dark)");
+      var storedTheme = localStorage.getItem("theme");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "dark" ? "Light" : "Dark";
+        toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+
+      var initialTheme = storedTheme || (media.matches ? "dark" : "light");
+      applyTheme(initialTheme);
+
+      toggle.addEventListener("click", function () {
+        var current = root.getAttribute("data-theme") || "light";
+        var next = current === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        applyTheme(next);
+      });
+
+      media.addEventListener("change", function (event) {
+        if (!localStorage.getItem("theme")) {
+          applyTheme(event.matches ? "dark" : "light");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

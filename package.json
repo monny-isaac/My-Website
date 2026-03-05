@@ -1,0 +1,13 @@
+{
+  "name": "my-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website for Isaac Monny",
+  "scripts": {
+    "lint": "htmlhint index.html",
+    "test": "bash tests/site.test.sh"
+  },
+  "devDependencies": {
+    "htmlhint": "^1.7.1"
+  }
+}

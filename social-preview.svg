@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Isaac Monny social preview image">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f6d63"/>
+      <stop offset="100%" stop-color="#d94e21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1040" cy="120" r="160" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="130" cy="560" r="210" fill="#ffffff" fill-opacity="0.1"/>
+  <text x="90" y="255" fill="#ffffff" font-size="78" font-family="Space Grotesk, Arial, sans-serif" font-weight="700">Isaac Monny</text>
+  <text x="90" y="330" fill="#f3f8fb" font-size="40" font-family="Space Grotesk, Arial, sans-serif">Computational Seismology</text>
+  <text x="90" y="383" fill="#f3f8fb" font-size="40" font-family="Space Grotesk, Arial, sans-serif">Signal Processing | Seismic Oceanography</text>
+  <text x="90" y="470" fill="#ffffff" fill-opacity="0.9" font-size="30" font-family="IBM Plex Mono, Menlo, monospace">monny-isaac.github.io/My-Website</text>
+</svg>
